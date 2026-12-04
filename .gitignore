@@ -1,0 +1,22 @@
+# build output and toolchains (large, or not ours to publish)
+build/
+tools/llvm/
+tools/wdk/
+tools/ghidra/
+tools/*.nupkg
+tools/*.exe
+tools/ghidra-run.ps1
+*.zip
+# research material: copies of Steam files, captures, decompiler projects
+analysis/
+captures/
+# Valve's firmware updater (downloaded at run time, never redistributed)
+updater/
+*.log
+.impeccable/
+# research notes and Steam analysis tooling (kept local)
+docs/
+tools/ghidra-scripts/
+tools/frida/
+tools/pe-scan.js
+tools/rtti.js

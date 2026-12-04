@@ -1,0 +1,58 @@
+; Steam Controller bridge: user-mode XInput pad
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %Provider%
+CatalogFile = scbpad.cat
+DriverVer   = 12/04/2026,0.1.2.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %Disk%
+
+[SourceDisksFiles]
+scbpad.dll = 1
+
+[Manufacturer]
+%Provider% = Models,NTamd64.10.0...17763
+
+[Models.NTamd64.10.0...17763]
+%Desc% = Install, root\ScBridgePad
+
+[Install.NT]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT
+CopyFiles = Files
+
+[Files]
+scbpad.dll
+
+[Install.NT.HW]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT.HW
+AddReg = HW
+
+[HW]
+; System and Administrators: full. Interactive users and app containers: read and write, which XInput clients need.
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)(A;;GRGW;;;AC)"
+
+[Install.NT.Services]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT.Services
+
+[Install.NT.Wdf]
+UmdfService          = scbpad, UmdfInstall
+UmdfServiceOrder     = scbpad
+
+[UmdfInstall]
+UmdfLibraryVersion = 2.15.0
+ServiceBinary      = %13%\scbpad.dll
+
+[Strings]
+Provider = "Steam Controller Bridge"
+Desc     = "Steam Controller Bridge XInput Pad"
+Disk     = "Steam Controller Bridge"

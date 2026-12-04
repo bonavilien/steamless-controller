@@ -1,0 +1,8 @@
+1 24 "installer/setup.manifest"
+1 ICON "build/app.ico"
+101 RCDATA "build/steamless.exe"
+102 RCDATA "build/steamless-settings.exe"
+103 RCDATA "config/layout.ini"
+104 RCDATA "build/driver/scbpad.dll"
+105 RCDATA "build/driver/scbpad.inf"
+106 RCDATA "build/driver/scbpad.cat"
